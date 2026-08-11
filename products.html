@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop — Aurelia Scents</title>
+    <meta
+      name="description"
+      content="Shop the full Aurelia Scents luxury perfume collection. Fragrance notes, prices, and instant add to bag."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="style.css" />
+
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem("aurelia_theme");
+          var theme = saved === "light" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">
+          <img
+            src="https://raw.githubusercontent.com/Jay-sv218/Image/dd2e804b7ee15b3489b31e5aeec4dc23760c2d73/logo.jpg"
+            alt="Aurelia Scents logo"
+            class="brand-mark"
+          />
+          Aurelia <span>Scents</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="products.html" aria-current="page">Shop</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="productSearchInput"
+              placeholder="Search ..."
+              aria-label="Search fragrances"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              class="clear-btn"
+              style="display: none"
+              aria-label="Clear search"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn theme-toggle"
+            data-theme-toggle
+            aria-label="Switch between dark and light mode"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <circle cx="12" cy="12" r="4.2" />
+              <path
+                stroke-linecap="round"
+                d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"
+              />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20.5 14.6A8.5 8.5 0 1110 3.2a6.8 6.8 0 0010.5 11.4z"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            data-auth-open
+            data-account-label
+            aria-label="Account, sign in or register"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a8.25 8.25 0 0115 0"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            data-cart-open
+            aria-label="Open shopping bag"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 3h1.5l1.94 10.68a2.25 2.25 0 002.22 1.82h7.73a2.25 2.25 0 002.22-1.82L20.5 7.5H6"
+              />
+              <circle cx="9.75" cy="20.25" r="1" />
+              <circle cx="17.25" cy="20.25" r="1" />
+            </svg>
+            <span class="cart-count" style="display: none">0</span>
+          </button>
+          <button
+            type="button"
+            class="nav-toggle"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ PAGE HEADER ============ -->
+      <section class="page-header">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="container">
+          <p class="eyebrow" style="justify-content: center">
+            The Full Collection
+          </p>
+          <h1>Shop <span class="text-gold">Fragrances</span></h1>
+          <p>
+            Six signature blends, each hand-finished and numbered. Free shipping
+            on orders over $250.
+          </p>
+          <div class="breadcrumb">
+            <a href="index.html">Home</a><span>/</span><span>Shop</span>
+          </div>
+        </div>
+      </section>
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="filter-bar" role="group" aria-label="Filter by category">
+            <button
+              type="button"
+              class="filter-btn active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              Show All
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="For Men"
+              aria-pressed="false"
+            >
+              For Men
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="For Women"
+              aria-pressed="false"
+            >
+              For Women
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="Unisex"
+              aria-pressed="false"
+            >
+              Unisex
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRODUCT GRID ============ -->
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="shop-controls glass reveal-on-scroll">
+            <div class="price-filter">
+              <label for="priceRange">Max Price</label>
+              <input
+                type="range"
+                id="priceRange"
+                min="25"
+                max="220"
+                step="5"
+                value="220"
+                aria-label="Filter products by maximum price"
+              />
+              <span class="price-filter-value" data-price-filter-value
+                >$220.00</span
+              >
+            </div>
+
+            <div
+              class="currency-toggle"
+              role="group"
+              aria-label="Choose display currency"
+            >
+              <button
+                type="button"
+                class="currency-btn active"
+                data-currency="USD"
+                aria-pressed="true"
+              >
+                USD
+              </button>
+              <button
+                type="button"
+                class="currency-btn"
+                data-currency="LKR"
+                aria-pressed="false"
+              >
+                LKR
+              </button>
+            </div>
+          </div>
+
+          <div class="grid">
+            <article
+              class="product-card glass reveal-on-scroll"
+              data-price="22"
+              data-category="For Women"
+            >
+              <div class="product-media">
+                <span class="product-tag tag">For Women</span>
+                <img
+                  src="https://raw.githubusercontent.com/Jay-sv218/Image/refs/heads/main/Cassandra%20Dark%20Blossom.jpg"
+                  alt="Cassandra Dark Blossom perfume bottle, dark glass with gold cap"
+                />
+              </div>
+              <div class="product-body">
+                <h3>
+                  <a href="product-detail_01.html?id=cassandra-dark-blossom"
+                    >Cassandra Dark Blossom</a
+                  >
+                </h3>
+                <p class="product-notes">
+                  Top: black plum, pink pepper. Heart: black orchid, smoked
+                  vanilla. Base: warm amber, cashmere musk.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price" data-price-display>$22.00</span>
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-add-to-cart="cassandra-dark-blossom"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="product-card glass reveal-on-scroll"
+              data-price="33"
+              data-category="For Men"
+            >
+              <div class="product-media">
+                <span class="product-tag tag">For Men</span>
+                <img
+                  src="https://raw.githubusercontent.com/Jay-sv218/Image/refs/heads/main/SoBold%20Intense%20for%20Him.jpg"
+                  alt="SoBold Intense for Him perfume bottle on dark textured surface"
+                />
+              </div>
+              <div class="product-body">
+                <h3>
+                  <a href="product-detail_01.html?id=so-bold-intense-for-him"
+                    >SoBold Intense for Him</a
+                  >
+                </h3>
+                <p class="product-notes">
+                  Top: saffron, bergamot. Heart: aged Assam oud, Bulgarian rose.
+                  Base: leather, dark patchouli.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price" data-price-display>$33.00</span>
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-add-to-cart="so-bold-intense-for-him"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="product-card glass reveal-on-scroll"
+              data-price="165"
+              data-category="For Women"
+            >
+              <div class="product-media">
+                <span class="product-tag tag">For Women</span>
+                <img
+                  src="https://raw.githubusercontent.com/Jay-sv218/Image/refs/heads/main/La%20Belle%20Le%20Parfum.jpg"
+                  alt="La Belle Le Parfum perfume bottle with pink-tinted glass"
+                />
+              </div>
+              <div class="product-body">
+                <h3>
+                  <a href="product-detail_01.html?id=la-belle-le-parfum"
+                    >La Belle Le Parfum</a
+                  >
+                </h3>
+                <p class="product-notes">
+                  Top: peony, dewy greens. Heart: May rose petals, lily of the
+                  valley. Base: soft white musk.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price" data-price-display>$165.00</span>
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-add-to-cart="la-belle-le-parfum"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="product-card glass reveal-on-scroll"
+              data-price="195"
+              data-category="Unisex"
+            >
+              <div class="product-media">
+                <span class="product-tag tag">Unisex</span>
+                <img
+                  src="https://raw.githubusercontent.com/Jay-sv218/Image/refs/heads/main/coco.png"
+                  alt="Coco Mademoiselle perfume bottle with a modern design"
+                />
+              </div>
+              <div class="product-body">
+                <h3>
+                  <a href="product-detail_01.html?id=coco-mademoiselle"
+                    >Coco Mademoiselle</a
+                  >
+                </h3>
+                <p class="product-notes">
+                  Top: bergamot, cardamom. Heart: labdanum, golden amber. Base:
+                  tonka bean, sandalwood.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price" data-price-display>$195.00</span>
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-add-to-cart="coco-mademoiselle"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="product-card glass reveal-on-scroll"
+              data-price="57"
+              data-category="For Men"
+            >
+              <div class="product-media">
+                <span class="product-tag tag">For Men</span>
+                <img
+                  src="https://raw.githubusercontent.com/Jay-sv218/Image/refs/heads/main/Le%20Male%20Aviator.jpg"
+                  alt="Le Male Aviator crystal perfume bottle with golden reflections"
+                />
+              </div>
+              <div class="product-body">
+                <h3>
+                  <a href="product-detail_01.html?id=le-male-aviator"
+                    >Le Male Aviator</a
+                  >
+                </h3>
+                <p class="product-notes">
+                  Top: green mandarin, mint. Heart: sambac jasmine, tuberose.
+                  Base: soft suede, ambroxan.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price" data-price-display>$57.00</span>
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-add-to-cart="le-male-aviator"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="product-card glass reveal-on-scroll"
+              data-price="28"
+              data-category="For Men"
+            >
+              <div class="product-media">
+                <span class="product-tag tag">For Men</span>
+                <img
+                  src="https://raw.githubusercontent.com/Jay-sv218/Image/refs/heads/main/The%20Secret.jpg"
+                  alt="The Secret perfume bottle with a modern design"
+                />
+              </div>
+              <div class="product-body">
+                <h3>
+                  <a href="product-detail_01.html?id=the-secret">The Secret</a>
+                </h3>
+                <p class="product-notes">
+                  Top: bright citrus, black pepper. Heart: creamy Mysore
+                  sandalwood. Base: cedar, vetiver.
+                </p>
+                <div class="product-footer">
+                  <span class="product-price" data-price-display>$28.00</span>
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-add-to-cart="the-secret"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER SECTION ============ -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <!-- Brand Column -->
+          <div class="footer-col brand-col">
+            <h2 class="footer-logo">
+              AURELIA SCENTS<span class="dot">.</span>
+            </h2>
+            <p class="footer-tagline">
+              Crafting luxury fragrances for everyday elegance.
+            </p>
+            <div class="social-icons">
+              <a href="https://web.facebook.com/" class="social-circle" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+                  />
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/" class="social-circle" aria-label="Instagram">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a href="#" class="social-circle" aria-label="Twitter">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul class="footer-menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Shop</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Care -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Customer Care</h3>
+            <ul class="footer-menu">
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Contact</h3>
+            <ul class="contact-list">
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+                <span>+94 78 306 4383</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <a
+                  href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSGMGPZjhqDgLMkXNXjrPJzQDdtSmzRRKqvnVdXWmDDnSzvdlHBrcSxsMKwxWmjsqmklXVKj"
+                  >info@aureliascents.com</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Line & Copyright -->
+        <div class="footer-bottom">
+          <p>&copy; 2026 Aurelia Scents.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============ CART DRAWER ============ -->
+    <div class="overlay"></div>
+    <aside class="cart-drawer" aria-hidden="true" aria-label="Shopping bag">
+      <div class="cart-header">
+        <h2>Your Bag</h2>
+        <button type="button" class="cart-close" aria-label="Close bag">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-row">
+          <span>Subtotal</span><span data-cart-subtotal>$0.00</span>
+        </div>
+        <div class="cart-row">
+          <span>Shipping</span><span data-cart-shipping>$0.00</span>
+        </div>
+        <div class="cart-row total">
+          <span>Total</span><span data-cart-total>$0.00</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" data-checkout>
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============ AUTH MODAL ============ -->
+    <div class="modal-backdrop">
+      <div
+        class="modal glass"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="authTitle"
+      >
+        <button type="button" class="modal-close" aria-label="Close dialog">
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <div class="modal-head">
+          <h2 id="authTitle">Welcome to Aurelia</h2>
+          <p>Sign in to complete your order and track your fragrances.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button
+            type="button"
+            class="auth-tab active"
+            data-tab="login"
+            role="tab"
+            aria-selected="true"
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            class="auth-tab"
+            data-tab="register"
+            role="tab"
+            aria-selected="false"
+          >
+            Register
+          </button>
+        </div>
+
+        <div class="auth-msg success" role="status"></div>
+
+        <form class="auth-panel active" data-panel="login" id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              class="form-control"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-control"
+              placeholder="••••••••"
+              required
+              minlength="6"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            Sign In
+          </button>
+          <p class="form-note">
+            New here?
+            <a data-tab-link data-target="register">Create an account</a>
+          </p>
+        </form>
+
+        <form class="auth-panel" data-panel="register" id="registerForm">
+          <div class="form-group">
+            <label for="registerName">Full Name</label>
+            <input
+              type="text"
+              id="registerName"
+              class="form-control"
+              placeholder="Jane Doe"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email Address</label>
+            <input
+              type="email"
+              id="registerEmail"
+              class="form-control"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input
+              type="password"
+              id="registerPassword"
+              class="form-control"
+              placeholder="••••••••"
+              required
+              minlength="6"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            Create Account
+          </button>
+          <p class="form-note">
+            Already a member? <a data-tab-link data-target="login">Sign in</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      document.querySelectorAll("[data-tab-link]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          var target = link.getAttribute("data-target");
+          var tabBtn = document.querySelector(
+            '.auth-tab[data-tab="' + target + '"]',
+          );
+          if (tabBtn) tabBtn.click();
+        });
+      });
+    </script>
+    <!-- ============ CHATBOT WIDGET ============ -->
+    <div class="chatbot-container">
+      <!-- Chatbot Floating Toggle Button -->
+      <button
+        id="chatbotToggleBtn"
+        class="chatbot-toggle-btn"
+        aria-label="Open Chat"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+          />
+        </svg>
+      </button>
+
+      <!-- Chatbot Box -->
+      <div id="chatbotBox" class="chatbot-box glass" style="display: none">
+        <div class="chatbot-header">
+          <div class="chatbot-title">
+            <span class="online-dot"></span>
+            <h4>Aurelia Assistant</h4>
+          </div>
+          <button
+            id="chatbotCloseBtn"
+            class="chatbot-close-btn"
+            aria-label="Close Chat"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div id="chatbotMessages" class="chatbot-messages">
+          <div class="chat-message bot">
+            Hello! 👋 Welcome to Aurelia Scents. How can I help you find your
+            signature scent today?
+          </div>
+        </div>
+
+        <form id="chatbotForm" class="chatbot-input-form">
+          <input
+            type="text"
+            id="chatbotInput"
+            placeholder="Ask a question..."
+            required
+            autocomplete="off"
+          />
+          <button type="submit" aria-label="Send Message">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
